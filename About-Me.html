@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me — Koi</title>
+
+  <!-- Google Fonts: Gochi Hand & Prata -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Prata&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            gochi: ['"Gochi Hand"', 'cursive'],
+            prata: ['"Prata"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .bg-koi-pattern {
+      background-color: #4f6422;
+      background-image: url('./assets/bg-pattern.png');
+      background-repeat: repeat;
+      background-size: 50vw auto;
+      background-position: left -25px;
+    }
+
+    @media (max-width: 767px) {
+      .bg-koi-pattern {
+        background-size: 380px auto;
+        background-position: left top;
+      }
+    }
+
+    .lace-left {
+      width: 100vh;
+      height: 44px;
+      background-image: url('./assets/lace-trim.png');
+      background-repeat: repeat-x;
+      background-size: auto 100%;
+      transform-origin: top left;
+      transform: rotate(-90deg) translateX(-100%);
+    }
+
+    .lace-right {
+      width: 100vh;
+      height: 44px;
+      background-image: url('./assets/lace-trim.png');
+      background-repeat: repeat-x;
+      background-size: auto 100%;
+      transform-origin: top left;
+      transform: rotate(90deg) translateY(-100%);
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .social-btn:hover .doily-tint {
+      filter: brightness(0.92) sepia(0.55) hue-rotate(38deg) saturate(2.3);
+    }
+  </style>
+</head>
+
+<body class="h-screen overflow-hidden text-[#1a2e18] font-prata relative bg-[#4f6422]">
+
+  <!-- ==================== FONDO ESTÁTICO ==================== -->
+  <div class="pointer-events-none select-none fixed inset-0 z-0 bg-koi-pattern overflow-hidden">
+    <img
+      src="./assets/lace-right.png"
+      alt=""
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[210vmax] h-[210vmax] max-w-none object-cover opacity-75 mix-blend-multiply"
+      style="filter: contrast(2.2) brightness(0.65) saturate(0.35);"
+    />
+  </div>
+
+  <!-- ==================== REDES VERTICALES A LA IZQUIERDA ==================== -->
+  <aside aria-label="Social Media" class="hidden md:flex flex-col items-center gap-3.5 lg:gap-4 fixed top-1/2 -translate-y-1/2 left-4 lg:left-8 xl:left-14 z-30">
+
+    <a href="https://x.com/AFishy_Koi_" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="social-btn relative w-16 h-16 lg:w-20 lg:h-20 xl:w-24 xl:h-24 flex items-center justify-center transition-transform duration-300 ease-out hover:scale-110">
+      <img src="./assets/doily.png" alt="" class="doily-tint absolute inset-0 w-full h-full object-contain scale-[1.42] transition-all duration-300 pointer-events-none" />
+      <span class="relative z-10 text-[#142412]">
+        <svg class="w-6 h-6 lg:w-7 lg:h-7 xl:w-8 xl:h-8 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </span>
+    </a>
+
+    <a href="https://www.instagram.com/afishy_koi_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-btn relative w-16 h-16 lg:w-20 lg:h-20 xl:w-24 xl:h-24 flex items-center justify-center transition-transform duration-300 ease-out hover:scale-110">
+      <img src="./assets/doily.png" alt="" class="doily-tint absolute inset-0 w-full h-full object-contain scale-[1.42] transition-all duration-300 pointer-events-none" />
+      <span class="relative z-10 text-[#142412]">
+        <svg class="w-6 h-6 lg:w-7 lg:h-7 xl:w-8 xl:h-8 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+      </span>
+    </a>
+
+    <a href="https://vgen.co/FishyKoi" target="_blank" rel="noopener noreferrer" aria-label="VGen" class="social-btn relative w-16 h-16 lg:w-20 lg:h-20 xl:w-24 xl:h-24 flex items-center justify-center transition-transform duration-300 ease-out hover:scale-110">
+      <img src="./assets/doily.png" alt="" class="doily-tint absolute inset-0 w-full h-full object-contain scale-[1.42] transition-all duration-300 pointer-events-none" />
+      <span class="relative z-10 text-[#142412]">
+        <img src="./assets/vgen-icon.png" alt="VGen Logo" class="w-6 h-6 lg:w-7 lg:h-7 xl:w-8 xl:h-8 object-contain" />
+      </span>
+    </a>
+
+    <a href="mailto:afishykoi@gmail.com" aria-label="Email" class="social-btn relative w-16 h-16 lg:w-20 lg:h-20 xl:w-24 xl:h-24 flex items-center justify-center transition-transform duration-300 ease-out hover:scale-110">
+      <img src="./assets/doily.png" alt="" class="doily-tint absolute inset-0 w-full h-full object-contain scale-[1.42] transition-all duration-300 pointer-events-none" />
+      <span class="relative z-10 text-[#142412]">
+        <svg class="w-6 h-6 lg:w-7 lg:h-7 xl:w-8 xl:h-8 fill-current" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </span>
+    </a>
+
+    <a href="https://www.threads.com/@afishy_koi_" target="_blank" rel="noopener noreferrer" aria-label="Threads" class="social-btn relative w-16 h-16 lg:w-20 lg:h-20 xl:w-24 xl:h-24 flex items-center justify-center transition-transform duration-300 ease-out hover:scale-110">
+      <img src="./assets/doily.png" alt="" class="doily-tint absolute inset-0 w-full h-full object-contain scale-[1.42] transition-all duration-300 pointer-events-none" />
+      <span class="relative z-10 text-[#142412]">
+        <svg class="w-6 h-6 lg:w-7 lg:h-7 xl:w-8 xl:h-8 fill-current" viewBox="0 0 24 24"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32l-1.757-1.182c.98-1.454 2.513-2.259 4.478-2.259h.044c3.194.02 5.097 1.973 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
+      </span>
+    </a>
+
+  </aside>
+
+  <!-- ==================== COLUMNA CENTRAL CON SCROLL ==================== -->
+  <div class="relative mx-auto w-[84%] sm:w-[78%] md:w-[66%] lg:w-[60%] max-w-[960px] h-screen bg-white z-20 shadow-2xl">
+
+    <!-- Puntillas estáticas a los costados -->
+    <div class="pointer-events-none select-none absolute top-0 -left-[43px] w-[44px] h-screen overflow-hidden">
+      <div class="lace-left"></div>
+    </div>
+    <div class="pointer-events-none select-none absolute top-0 -right-[43px] w-[44px] h-screen overflow-hidden">
+      <div class="lace-right"></div>
+    </div>
+
+    <!-- Scrollbar personalizado -->
+    <div
+      id="custom-scrollbar"
+      class="absolute top-8 bottom-8 right-2.5 sm:right-5 w-5 z-30 flex justify-center cursor-pointer select-none transition-opacity duration-200"
+      aria-hidden="true"
+    >
+      <div class="w-[2.5px] h-full bg-[#b4bdb0]"></div>
+      <div
+        id="custom-thumb"
+        class="absolute top-0 w-3.5 rounded-full bg-[#152913] hover:bg-[#244020] transition-colors duration-150 cursor-grab active:cursor-grabbing"
+        style="height: 150px;"
+      ></div>
+    </div>
+
+    <!-- Contenido scrolleable -->
+    <main
+      id="about-scroll"
+      class="no-scrollbar h-full w-full overflow-y-auto px-7 sm:px-14 lg:px-20 py-10 sm:py-12"
+    >
+
+      <!-- Botón Home -->
+      <a
+        href="index.html"
+        class="inline-flex items-center gap-2 font-prata text-base sm:text-lg text-[#172b15] hover:text-[#6f8266] transition-colors duration-200 mb-4"
+      >
+        <svg class="w-4 h-4 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+        <span>Home</span>
+      </a>
+
+      <!-- Título -->
+      <h1 class="font-gochi text-4xl sm:text-5xl text-[#0f1c0e] mb-8">
+        About Me
+      </h1>
+
+      <!-- Texto principal -->
+      <section class="space-y-6 text-[15px] sm:text-[17px] leading-relaxed text-[#1a2e18] mb-12 max-w-[680px]">
+        <p>
+          I am Argentinian digital (and sometimes physical medium) Artist, and I have been a self-taught artist for almost 10 years. I am majoring in Graphic Design, which has heavily influenced my compositions, use of colors and values for the better. I like to use illustrations in my designs and try different styles in them as a way to keep exploring possibilities.
+        </p>
+        <p>
+          I am still most confident in the digital area, and I'm influenced by the traditional way of painting with oil paints and acrylics. I am mainly focused on the use of color and creation of a shape rather than lineart. I have gone through different styles influenced by anime, manga, videogames, animations, cartoons, western comics, eastern comics, and my current style is a conglomerate of them all, leaning toward semi-realism. In the present, I mostly consume and draw inspiration from western comics and videogames, having Dan Mora as my main inspiration and artistic goal.
+        </p>
+        <p>
+          My native language is Spanish, and I speak and understand English at a B2 / C1 level. I also understand a basic level of Japanese as I have studied it for 5 years.
+        </p>
+      </section>
+
+      <!-- Tarjeta Verde (Retrato) + Datos & Sliders -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center mb-14">
+
+        <!-- Tarjeta verde izquierda con retrato -->
+        <div class="bg-[#5a7322] rounded-[24px] pt-7 px-6 flex flex-col justify-between overflow-hidden min-h-[360px] shadow-sm">
+          <p class="font-prata text-white text-lg sm:text-[19px] leading-snug sm:ml-4 mb-4">
+            That’s actually me<br />
+            I’m green I swear
+          </p>
+          <img
+            src="./assets/about-portrait.png"
+            alt="Self portrait of Koi"
+            class="w-full max-w-[300px] mx-auto h-auto object-contain mt-auto block"
+          />
+        </div>
+
+        <!-- Datos + Sliders de personalidad -->
+        <div class="flex flex-col justify-center">
+          <div class="space-y-1.5 text-base sm:text-[18px] text-[#1a2e18] mb-8">
+            <p><span class="text-[#6d825d]">Name:</span> Koi</p>
+            <p><span class="text-[#6d825d]">Species:</span> Human unfortunately</p>
+            <p><span class="text-[#6d825d]">Birthday:</span> August 20th 2005</p>
+            <p><span class="text-[#6d825d]">Gender:</span> Wuman (She/Her)</p>
+          </div>
+
+          <!-- 4 Sliders -->
+          <div class="space-y-3 text-sm sm:text-base text-[#1a2e18]">
+            <!-- Introvert / Extrovert -->
+            <div class="flex items-center gap-3">
+              <span class="shrink-0">Introvert</span>
+              <div class="relative flex-1 h-[1.5px] bg-[#667060]">
+                <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#5a7322]" style="left: 12%;"></span>
+              </div>
+              <span class="w-[82px] shrink-0">Extrovert</span>
+            </div>
+
+            <!-- Intuition / Sensing -->
+            <div class="flex items-center gap-3">
+              <span class="shrink-0">Intuition</span>
+              <div class="relative flex-1 h-[1.5px] bg-[#667060]">
+                <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#5a7322]" style="left: 22%;"></span>
+              </div>
+              <span class="w-[82px] shrink-0">Sensing</span>
+            </div>
+
+            <!-- Feeling / Thinking -->
+            <div class="flex items-center gap-3">
+              <span class="shrink-0">Feeling</span>
+              <div class="relative flex-1 h-[1.5px] bg-[#667060]">
+                <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#5a7322]" style="left: 20%;"></span>
+              </div>
+              <span class="w-[82px] shrink-0">Thinking</span>
+            </div>
+
+            <!-- Perceiving / Judging -->
+            <div class="flex items-center gap-3">
+              <span class="shrink-0">Perceiving</span>
+              <div class="relative flex-1 h-[1.5px] bg-[#667060]">
+                <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#5a7322]" style="left: 34%;"></span>
+              </div>
+              <span class="w-[82px] shrink-0">Judging</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== DOS BOTONES INFERIORES (MISMA ANIMACIÓN QUE EL HOMEPAGE) ==================== -->
+      <section class="pt-10 pb-10 flex flex-col sm:flex-row items-center sm:items-start justify-center gap-12 sm:gap-8">
+
+        <!-- Botón 1: Illustration Portfolio -->
+        <div class="group relative w-full max-w-[300px] flex flex-col items-center">
+          <img
+            src="./assets/doily.png"
+            alt=""
+            class="pointer-events-none select-none absolute -top-14 left-1/2 -translate-x-1/2 w-40 h-40 object-contain z-0 [clip-path:inset(0_0_52%_0)] transition-all duration-300 ease-out group-hover:scale-115 group-hover:-top-[66px]"
+          />
+          <a
+            href="Illustration-Portfolio.html"
+            class="relative z-10 w-full flex flex-col rounded-[36px] overflow-hidden bg-transparent group-hover:bg-[#5c7524] transition-colors duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.12)]"
+          >
+            <div class="w-full py-4 px-6 text-center rounded-[36px] bg-[#f5f6f2] text-[#172b15] group-hover:bg-[#d2e293] transition-colors duration-300">
+              <span class="font-prata text-[18px]">Illustration Portfolio</span>
+            </div>
+            <div class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[grid-template-rows] duration-300 ease-out">
+              <div class="overflow-hidden">
+                <p class="py-3 px-4 text-center font-prata text-sm text-[#f5f6f2]">
+                  Check my work!
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Botón 2: Ask Away! -->
+        <div class="group relative w-full max-w-[300px] flex flex-col items-center">
+          <img
+            src="./assets/doily.png"
+            alt=""
+            class="pointer-events-none select-none absolute -top-14 left-1/2 -translate-x-1/2 w-40 h-40 object-contain z-0 [clip-path:inset(0_0_52%_0)] transition-all duration-300 ease-out group-hover:scale-115 group-hover:-top-[66px]"
+          />
+          <a
+            href="Commissions-Info.html"
+            class="relative z-10 w-full flex flex-col rounded-[36px] overflow-hidden bg-transparent group-hover:bg-[#5c7524] transition-colors duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.12)]"
+          >
+            <div class="w-full py-4 px-6 text-center rounded-[36px] bg-[#f5f6f2] text-[#172b15] group-hover:bg-[#d2e293] transition-colors duration-300">
+              <span class="font-prata text-[18px]">Commissions Info</span>
+            </div>
+            <div class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[grid-template-rows] duration-300 ease-out">
+              <div class="overflow-hidden">
+                <p class="py-3 px-4 text-center font-prata text-sm text-[#f5f6f2]">
+                  💚
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+      </section>
+
+      <!-- Redes al pie solo en celular (< md) -->
+      <div class="flex md:hidden items-center justify-center gap-4 pt-6 pb-4 border-t border-[#e5e8e1]">
+        <a href="https://x.com/tu-usuario" target="_blank" rel="noopener noreferrer" aria-label="X" class="p-2 text-[#152913]"><svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://instagram.com/tu-usuario" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-2 text-[#152913]"><svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg></a>
+        <a href="https://vgen.co/tu-usuario" target="_blank" rel="noopener noreferrer" aria-label="VGen" class="p-2 text-[#152913]"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16 3.5 12 3.5 8.2C3.5 5.8 5.3 4.2 7.4 4.2C9.1 4.2 10.4 5.2 11.3 6.8C12.2 5.2 13.7 4.2 15.6 4.2C18.2 4.2 20.2 6.1 20.2 8.7C20.2 12.4 16.5 16.2 12 20.5Z" /><path d="M7.6 8.3C7.6 7 8.8 6.5 9.6 7.3C10.5 8.2 9.4 10.4 7.9 9.8" /></svg></a>
+        <a href="mailto:tu-correo@ejemplo.com" aria-label="Email" class="p-2 text-[#152913]"><svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+        <a href="https://www.threads.net/@tu-usuario" target="_blank" rel="noopener noreferrer" aria-label="Threads" class="p-2 text-[#152913]"><svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32l-1.757-1.182c.98-1.454 2.513-2.259 4.478-2.259h.044c3.194.02 5.097 1.973 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const scrollEl = document.getElementById('about-scroll');
+    const trackEl = document.getElementById('custom-scrollbar');
+    const thumbEl = document.getElementById('custom-thumb');
+
+    function updateScrollbar() {
+      const maxScroll = scrollEl.scrollHeight - scrollEl.clientHeight;
+      if (maxScroll <= 2) {
+        trackEl.style.opacity = '0';
+        trackEl.style.pointerEvents = 'none';
+        return;
+      }
+
+      trackEl.style.opacity = '1';
+      trackEl.style.pointerEvents = 'auto';
+
+      const usableTrack = trackEl.clientHeight;
+      const thumbHeight = Math.max(
+        64,
+        Math.min(200, (scrollEl.clientHeight / scrollEl.scrollHeight) * usableTrack)
+      );
+      const maxThumbTop = usableTrack - thumbHeight;
+      const scrollRatio = scrollEl.scrollTop / maxScroll;
+
+      thumbEl.style.height = `${thumbHeight}px`;
+      thumbEl.style.top = `${scrollRatio * maxThumbTop}px`;
+    }
+
+    scrollEl.addEventListener('scroll', updateScrollbar);
+    window.addEventListener('load', updateScrollbar);
+    window.addEventListener('resize', updateScrollbar);
+
+    let isDragging = false;
+    let startY = 0;
+    let startScrollTop = 0;
+
+    thumbEl.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      isDragging = true;
+      startY = e.clientY;
+      startScrollTop = scrollEl.scrollTop;
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const maxScroll = scrollEl.scrollHeight - scrollEl.clientHeight;
+      const maxThumbTop = trackEl.clientHeight - thumbEl.offsetHeight;
+      if (maxThumbTop <= 0) return;
+
+      const deltaY = e.clientY - startY;
+      scrollEl.scrollTop = startScrollTop + (deltaY / maxThumbTop) * maxScroll;
+    });
+
+    document.addEventListener('mouseup', () => { isDragging = false; });
+
+    trackEl.addEventListener('click', (e) => {
+      if (e.target === thumbEl) return;
+      const rect = trackEl.getBoundingClientRect();
+      const thumbHeight = thumbEl.offsetHeight;
+      const maxThumbTop = trackEl.clientHeight - thumbHeight;
+      const maxScroll = scrollEl.scrollHeight - scrollEl.clientHeight;
+      if (maxThumbTop <= 0) return;
+
+      const clickY = e.clientY - rect.top - thumbHeight / 2;
+      const ratio = Math.max(0, Math.min(1, clickY / maxThumbTop));
+      scrollEl.scrollTo({ top: ratio * maxScroll, behavior: 'smooth' });
+    });
+
+    // Evita salto si Ask Away! todavía apunta a #qa
+    document.querySelectorAll('a[href="#qa"]').forEach((btn) => {
+      btn.addEventListener('click', (e) => e.preventDefault());
+    });
+  </script>
+</body>
+</html>
