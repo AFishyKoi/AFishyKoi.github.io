@@ -9,6 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Prata&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="./assets/avatar-koi.png" />
+  <link rel="preload" as="image" href="./assets/bg-pattern.png" />
+  <link rel="preload" as="image" href="./assets/lace-right.png" />
+  <link rel="preload" as="image" href="./assets/lace-trim.png" />
+  <link rel="preload" as="image" href="./assets/Illustrations/ArthurMorgan.png" />
+  <link rel="preload" as="image" href="./assets/Illustrations/linkwallpaper.png" />
+  <link rel="preload" as="image" href="./assets/Illustrations/Selendesign.jpg" />
 
   <!-- Tailwind CSS (CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -71,6 +78,81 @@
 
     .social-btn:hover .doily-tint {
       filter: brightness(0.92) sepia(0.55) hue-rotate(38deg) saturate(2.3);
+    }
+    
+    /* Smooth gallery image fade-in with soft placeholder shimmer */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .gallery-item img {
+      opacity: 0;
+      background: linear-gradient(90deg, #eef1ea 25%, #f6f8f3 50%, #eef1ea 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s ease-in-out infinite;
+      transition: opacity 0.4s ease-out, transform 0.3s ease-out;
+    }
+
+    .gallery-item img.is-loaded {
+      opacity: 1;
+      background: transparent;
+      animation: none;
+    }
+
+    /* Smooth lightbox fade */
+    #lightbox {
+      opacity: 0;
+      transition: opacity 0.22s ease-out;
+    }
+    #lightbox.is-open {
+      opacity: 1;
+    }
+    #lightbox-img {
+      transform: scale(0.97);
+      transition: transform 0.25s ease-out;
+    }
+    #lightbox.is-open #lightbox-img {
+      transform: scale(1);
+    }
+
+    /* Smooth cross-page transitions */
+    @view-transition {
+      navigation: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0.28s;
+      animation-timing-function: ease-out;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .page-enter {
+      animation: pageFadeIn 0.3s ease-out both;
+    }
+
+    body.page-leaving .page-enter {
+      opacity: 0;
+      transition: opacity 0.18s ease-in;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-enter,
+      body.page-leaving .page-enter,
+      .gallery-item img,
+      #lightbox,
+      #lightbox-img {
+        animation: none !important;
+        transition: none !important;
+      }
+      .gallery-item img {
+        opacity: 1;
+      }
     }
   </style>
 </head>
@@ -186,7 +268,11 @@
             <img
               src="./assets/Illustrations/ArthurMorgan.png"
               alt="Arthur Morgan Illustration"
-              class="w-full h-auto block cursor-pointer transition-transform duration-300 hover:scale-[1.015]"
+                            width="1600"
+              height="1145"
+              fetchpriority="high"
+              decoding="async"
+              class="w-full h-auto block cursor-pointer hover:scale-[1.015]"
             />
           </div>
 
@@ -194,7 +280,11 @@
             <img
               src="./assets/Illustrations/linkwallpaper.png"
               alt="Link Wallpaper Illustration"
-              class="w-full h-auto block cursor-pointer transition-transform duration-300 hover:scale-[1.015]"
+              width="739"
+              height="1600"
+              fetchpriority="high"
+              decoding="async"
+              class="w-full h-auto block cursor-pointer hover:scale-[1.015]"
             />
           </div>
 
@@ -202,7 +292,11 @@
             <img
               src="./assets/Illustrations/Selendesign.jpg"
               alt="Selen Character Design"
-              class="w-full h-auto block cursor-pointer transition-transform duration-300 hover:scale-[1.015]"
+              width="1600"
+              height="1120"
+              fetchpriority="high"
+              decoding="async"
+              class="w-full h-auto block cursor-pointer hover:scale-[1.015]"
             />
           </div>
 
@@ -210,7 +304,10 @@
             <img
               src="./assets/Illustrations/cynonari.png"
               alt="Cynonari Illustration 1"
-              class="w-full h-auto block cursor-pointer transition-transform duration-300 hover:scale-[1.015]"
+              width="1200"
+              height="976"
+              decoding="async"
+              class="w-full h-auto block cursor-pointer hover:scale-[1.015]"
             />
           </div>
 
@@ -218,7 +315,10 @@
             <img
               src="./assets/Illustrations/Cynonari2.jpg"
               alt="Cynonari Illustration 2"
-              class="w-full h-auto block cursor-pointer transition-transform duration-300 hover:scale-[1.015]"
+              width="935"
+              height="1200"
+              decoding="async"
+              class="w-full h-auto block cursor-pointer hover:scale-[1.015]"
             />
           </div>
         </div>
@@ -372,8 +472,11 @@
 
       items.forEach((item) => {
         const img = item.querySelector('img');
-        if (!img || !img.complete || img.naturalWidth === 0) return;
-        const ratio = img.naturalWidth / img.naturalHeight;
+        if (!img) return;
+        const w = img.naturalWidth || Number(img.getAttribute('width')) || 0;
+        const h = img.naturalHeight || Number(img.getAttribute('height')) || 0;
+        if (w <= 0 || h <= 0) return;
+        const ratio = w / h;
         if (!isSingleCol && ratio >= 1.45) {
           item.classList.add('sm:col-span-2');
         } else {
@@ -383,20 +486,30 @@
 
       requestAnimationFrame(() => {
         items.forEach((item) => {
-          const img = item.querySelector('img');
-          if (!img || !img.complete || img.naturalWidth === 0) return;
-          const totalHeight = img.getBoundingClientRect().height + 14;
+          const img = item.querySelector('img');  
+          if (!img) return;
+          const imgHeight = img.getBoundingClientRect().height;
+          if (imgHeight <= 0) return;
+          const totalHeight = imgHeight + 14;
           item.style.gridRowEnd = `span ${Math.ceil(totalHeight / 2)}`;
         });
         updateScrollbar();
       });
     }
 
-    gallery.querySelectorAll('img').forEach((img) => {
-      if (img.complete) layoutGallery();
-      else img.addEventListener('load', layoutGallery);
+gallery.querySelectorAll('img').forEach((img) => {
+      const markLoaded = () => {
+        img.classList.add('is-loaded');
+        layoutGallery();
+      };
+      if (img.complete) markLoaded();
+      else {
+        img.addEventListener('load', markLoaded);
+        img.addEventListener('error', markLoaded);
+      }
     });
 
+    layoutGallery();
     window.addEventListener('load', layoutGallery);
     window.addEventListener('resize', layoutGallery);
 
@@ -411,11 +524,17 @@
       lightboxImg.alt = img.alt;
       lightbox.classList.remove('hidden');
       lightbox.classList.add('flex');
+      requestAnimationFrame(() => lightbox.classList.add('is-open'));
     });
 
     function closeLightbox() {
-      lightbox.classList.add('hidden');
-      lightbox.classList.remove('flex');
+      lightbox.classList.remove('is-open');
+      setTimeout(() => {
+        if (!lightbox.classList.contains('is-open')) {
+          lightbox.classList.add('hidden');
+          lightbox.classList.remove('flex');
+        }
+      }, 220);
     }
 
     lightbox.addEventListener('click', (e) => {
@@ -424,6 +543,43 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeLightbox();
     });
+
+    // Smooth page transitions + hover prefetch for internal links
+    (function () {
+      const prefetched = new Set();
+      const supportsNativeVT = 'onpagereveal' in window;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      window.addEventListener('pageshow', () => {
+        document.body.classList.remove('page-leaving');
+      });
+
+      document.querySelectorAll('a[href$=".html"]').forEach((link) => {
+        const href = link.getAttribute('href');
+        if (!href || /^https?:/.test(href)) return;
+
+        const prefetch = () => {
+          if (prefetched.has(href)) return;
+          prefetched.add(href);
+          const tag = document.createElement('link');
+          tag.rel = 'prefetch';
+          tag.href = href;
+          document.head.appendChild(tag);
+        };
+
+        link.addEventListener('pointerenter', prefetch, { passive: true });
+        link.addEventListener('touchstart', prefetch, { passive: true });
+
+        if (!supportsNativeVT && !reducedMotion) {
+          link.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0 || link.target === '_blank') return;
+            e.preventDefault();
+            document.body.classList.add('page-leaving');
+            setTimeout(() => { window.location.href = href; }, 180);
+          });
+        }
+      });
+    })();
   </script>
 </body>
 </html>

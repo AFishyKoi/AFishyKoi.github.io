@@ -9,6 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Prata&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="./assets/avatar-koi.png" />
+  <link rel="preload" as="image" href="./assets/bg-pattern.png" />
+  <link rel="preload" as="image" href="./assets/lace-right.png" />
+  <link rel="preload" as="image" href="./assets/lace-trim.png" />
 
   <!-- Tailwind CSS (CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -86,6 +90,38 @@
 
     .vgen-group:hover .vgen-doily-spin {
       animation-play-state: running;
+    }
+    
+    @view-transition {
+      navigation: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0.28s;
+      animation-timing-function: ease-out;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .page-enter {
+      animation: pageFadeIn 0.3s ease-out both;
+    }
+
+    body.page-leaving .page-enter {
+      opacity: 0;
+      transition: opacity 0.18s ease-in;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-enter,
+      body.page-leaving .page-enter {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -427,6 +463,43 @@
       const ratio = Math.max(0, Math.min(1, clickY / maxThumbTop));
       scrollEl.scrollTo({ top: ratio * maxScroll, behavior: 'smooth' });
     });
+    
+    // Smooth page transitions + hover prefetch for internal links
+    (function () {
+      const prefetched = new Set();
+      const supportsNativeVT = 'onpagereveal' in window;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      window.addEventListener('pageshow', () => {
+        document.body.classList.remove('page-leaving');
+      });
+
+      document.querySelectorAll('a[href$=".html"]').forEach((link) => {
+        const href = link.getAttribute('href');
+        if (!href || /^https?:/.test(href)) return;
+
+        const prefetch = () => {
+          if (prefetched.has(href)) return;
+          prefetched.add(href);
+          const tag = document.createElement('link');
+          tag.rel = 'prefetch';
+          tag.href = href;
+          document.head.appendChild(tag);
+        };
+
+        link.addEventListener('pointerenter', prefetch, { passive: true });
+        link.addEventListener('touchstart', prefetch, { passive: true });
+
+        if (!supportsNativeVT && !reducedMotion) {
+          link.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0 || link.target === '_blank') return;
+            e.preventDefault();
+            document.body.classList.add('page-leaving');
+            setTimeout(() => { window.location.href = href; }, 180);
+          });
+        }
+      });
+    })();
   </script>
 </body>
 </html>

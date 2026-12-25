@@ -9,6 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Prata&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="./assets/avatar-koi.png" />
+  <link rel="preload" as="image" href="./assets/bg-pattern.png" />
+  <link rel="preload" as="image" href="./assets/lace-right.png" />
+  <link rel="preload" as="image" href="./assets/lace-trim.png" />
+  <link rel="preload" as="image" href="./assets/about-portrait.png" />
 
   <!-- Tailwind CSS (CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -72,6 +77,38 @@
     .social-btn:hover .doily-tint {
       filter: brightness(0.92) sepia(0.55) hue-rotate(38deg) saturate(2.3);
     }
+    
+    @view-transition {
+      navigation: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0.28s;
+      animation-timing-function: ease-out;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .page-enter {
+      animation: pageFadeIn 0.3s ease-out both;
+    }
+
+    body.page-leaving .page-enter {
+      opacity: 0;
+      transition: opacity 0.18s ease-in;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-enter,
+      body.page-leaving .page-enter {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 
@@ -82,6 +119,7 @@
     <img
       src="./assets/lace-right.png"
       alt=""
+      decoding="async"
       class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[210vmax] h-[210vmax] max-w-none object-cover opacity-75 mix-blend-multiply"
       style="filter: contrast(2.2) brightness(0.65) saturate(0.35);"
     />
@@ -128,7 +166,7 @@
   </aside>
 
   <!-- ==================== COLUMNA CENTRAL CON SCROLL ==================== -->
-  <div class="relative mx-auto w-[84%] sm:w-[78%] md:w-[66%] lg:w-[60%] max-w-[960px] h-screen bg-white z-20 shadow-2xl">
+  <div class="page-enter relative mx-auto w-[84%] sm:w-[78%] md:w-[66%] lg:w-[60%] max-w-[960px] h-screen bg-white z-20 shadow-2xl">
 
     <!-- Puntillas estáticas a los costados -->
     <div class="pointer-events-none select-none absolute top-0 -left-[43px] w-[44px] h-screen overflow-hidden">
@@ -199,6 +237,10 @@
           <img
             src="./assets/about-portrait.png"
             alt="Self portrait of Koi"
+            width="720"
+            height="720"
+            decoding="async"
+            fetchpriority="high"
             class="w-full max-w-[300px] mx-auto h-auto object-contain mt-auto block"
           />
         </div>
@@ -392,6 +434,43 @@
     document.querySelectorAll('a[href="#qa"]').forEach((btn) => {
       btn.addEventListener('click', (e) => e.preventDefault());
     });
+    
+    // Smooth page transitions + hover prefetch for internal links
+    (function () {
+      const prefetched = new Set();
+      const supportsNativeVT = 'onpagereveal' in window;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      window.addEventListener('pageshow', () => {
+        document.body.classList.remove('page-leaving');
+      });
+
+      document.querySelectorAll('a[href$=".html"]').forEach((link) => {
+        const href = link.getAttribute('href');
+        if (!href || /^https?:/.test(href)) return;
+
+        const prefetch = () => {
+          if (prefetched.has(href)) return;
+          prefetched.add(href);
+          const tag = document.createElement('link');
+          tag.rel = 'prefetch';
+          tag.href = href;
+          document.head.appendChild(tag);
+        };
+
+        link.addEventListener('pointerenter', prefetch, { passive: true });
+        link.addEventListener('touchstart', prefetch, { passive: true });
+
+        if (!supportsNativeVT && !reducedMotion) {
+          link.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0 || link.target === '_blank') return;
+            e.preventDefault();
+            document.body.classList.add('page-leaving');
+            setTimeout(() => { window.location.href = href; }, 180);
+          });
+        }
+      });
+    })();
   </script>
 </body>
 </html>

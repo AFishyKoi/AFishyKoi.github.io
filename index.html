@@ -10,6 +10,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Prata&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="./assets/avatar-koi.png" />
+  <link rel="preload" as="image" href="./assets/bg-pattern.png" />
+  <link rel="preload" as="image" href="./assets/lace-right.png" />
+  <link rel="preload" as="image" href="./assets/avatar-koi.png" />
+  <link rel="preload" as="image" href="./assets/doily.png" />
+    <link rel="prefetch" href="About-Me.html" />
+  <link rel="prefetch" href="Illustration-Portfolio.html" />
+  <link rel="prefetch" href="Commissions-Info.html" />
 
   <!-- Tailwind CSS (CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -47,6 +54,40 @@
     .social-btn:hover .doily-tint {
       filter: brightness(0.92) sepia(0.55) hue-rotate(38deg) saturate(2.3);
     }
+
+    
+    /* Smooth cross-page transitions */
+    @view-transition {
+      navigation: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0.28s;
+      animation-timing-function: ease-out;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .page-enter {
+      animation: pageFadeIn 0.3s ease-out both;
+    }
+
+    body.page-leaving .page-enter {
+      opacity: 0;
+      transition: opacity 0.18s ease-in;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-enter,
+      body.page-leaving .page-enter {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 
@@ -59,6 +100,7 @@
     <img
       src="./assets/lace-right.png"
       alt=""
+      decoding="async"
       class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150vmax] h-[150vmax] max-w-none object-cover opacity-90 mix-blend-multiply"
       style="filter: contrast(2.2) brightness(0.65) saturate(0.35);"
     />
@@ -69,12 +111,13 @@
     <img
       src="./assets/lace-right.png"
       alt=""
+      decoding="async"
       class="h-full w-auto max-w-none object-cover object-left"
     />
   </div>
 
   <!-- Contenedor principal -->
-  <div class="min-h-screen w-full flex flex-col md:flex-row relative z-10">
+  <div class="page-enter min-h-screen w-full flex flex-col md:flex-row relative z-10">
 
     <!-- ==================== COLUMNA IZQUIERDA ==================== -->
     <main class="contents md:flex md:flex-1 md:flex-col md:min-h-screen md:relative">
@@ -102,6 +145,10 @@
           <img
             src="./assets/avatar-koi.png"
             alt="Koi mascot"
+            width="512"
+            height="1065"
+            fetchpriority="high"
+            decoding="async"
             class="w-full h-full object-cover object-center scale-[1.38]"
           />
         </div>
@@ -189,7 +236,7 @@
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Threads"
-            class="social-btn relative w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 flex items-center justify-center transition-transform duration-300 ease-out hover:scale-110 cursor-pointer"
+            class="social-btn relative w-28 h-28 sm:w-32 sm:h-32 lg:w-36 lg:h-36 flex items-center justify-center transition-transform duration-300 ease-out hover:scale-110 cursor-pointer"
           >
             <img src="./assets/doily.png" alt="" class="doily-tint absolute inset-0 w-full h-full object-contain scale-[1.42] transition-all duration-300 pointer-events-none" />
             <span class="relative z-10 flex items-center justify-center text-[#142412]">
@@ -334,6 +381,44 @@
         console.log('Botón clickeado:', btn.innerText.trim());
       });
     });
+
+    
+    // Smooth page transitions + hover prefetch for internal links
+    (function () {
+      const prefetched = new Set();
+      const supportsNativeVT = 'onpagereveal' in window;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      window.addEventListener('pageshow', () => {
+        document.body.classList.remove('page-leaving');
+      });
+
+      document.querySelectorAll('a[href$=".html"]').forEach((link) => {
+        const href = link.getAttribute('href');
+        if (!href || /^https?:/.test(href)) return;
+
+        const prefetch = () => {
+          if (prefetched.has(href)) return;
+          prefetched.add(href);
+          const tag = document.createElement('link');
+          tag.rel = 'prefetch';
+          tag.href = href;
+          document.head.appendChild(tag);
+        };
+
+        link.addEventListener('pointerenter', prefetch, { passive: true });
+        link.addEventListener('touchstart', prefetch, { passive: true });
+
+        if (!supportsNativeVT && !reducedMotion) {
+          link.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0 || link.target === '_blank') return;
+            e.preventDefault();
+            document.body.classList.add('page-leaving');
+            setTimeout(() => { window.location.href = href; }, 180);
+          });
+        }
+      });
+    })();
   </script>
 </body>
 </html>
